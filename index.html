@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eUNC - env log benchmark</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0b14;
+            --card-bg: #131322;
+            --accent-purple: #9d96ff;
+            --text-gray: #a1a1aa;
+            --border-color: #1f1f33;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            width: 90%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .badge-discord {
+            background: rgba(157, 150, 255, 0.1);
+            border: 1px solid rgba(157, 150, 255, 0.3);
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 11px;
+            color: var(--text-gray);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-nav {
+            background: #1c1c30;
+            border: 1px solid var(--border-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Main Content */
+        main {
+            text-align: center;
+            max-width: 600px;
+            padding: 80px 20px;
+        }
+
+        .flask-icon {
+            font-size: 60px;
+            color: var(--accent-purple);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            color: var(--text-gray);
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        /* Code Card */
+        .script-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .code-snippet {
+            font-family: 'Courier New', monospace;
+            color: var(--accent-purple);
+            word-break: break-all;
+            margin-bottom: 30px;
+            font-size: 15px;
+            line-height: 1.5;
+            white-space: pre-wrap; /* Preserves formatting */
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-copy {
+            background-color: #1c1c30;
+            border: 1px solid var(--border-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-copy:hover {
+            background-color: #2a2a45;
+        }
+
+        .btn-copy.copied {
+            border-color: #4ade80;
+            color: #4ade80;
+        }
+
+        .footer-note {
+            color: var(--text-gray);
+            font-size: 13px;
+            max-width: 200px;
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        footer {
+            width: 90%;
+            max-width: 1000px;
+            margin-top: auto;
+            padding: 30px 0;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-text">eUNC</div>
+        <div class="nav-buttons">
+            <a href="#" class="badge-discord">ENV BENCHMARK BY 45MS &lt;3 | https://discord.gg/5KBdR7SnfD</a>
+            <a href="#" class="btn-nav"><i class="fa-solid fa-link"></i> Share</a>
+            <a href="#" class="btn-nav"><i class="fa-solid fa-house"></i> Home</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="flask-icon">
+            <i class="fa-solid fa-flask-vial"></i>
+        </div>
+        <h1>eUNC - your go to env log benchmark!</h1>
+        <p class="description">
+            Run the script in your env logger! It will print a shareable URL instantly no request function needed (except the loadstring).
+        </p>
+
+        <div class="script-card">
+            <div class="code-snippet" id="luaScript">loadstring(game:HttpGet("https://pastery.net/pszcfg/raw/"))()</div>
+            <div class="card-footer">
+                <button class="btn-copy" id="copyBtn">
+                    <i class="fa-regular fa-copy"></i> <span id="btnText">Copy Script</span>
+                </button>
+                <div class="footer-note">
+                    Run inside any supported Roblox-based environment logger.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="logo-text" style="font-size: 18px;">eUNC</div>
+        <div>sUNC fan-made env log benchmark :D</div>
+    </footer>
+
+    <script>
+        const copyBtn = document.getElementById('copyBtn');
+        const scriptContent = document.getElementById('luaScript');
+        const btnText = document.getElementById('btnText');
+
+        copyBtn.addEventListener('click', () => {
+            // Get the text from the snippet
+            const textToCopy = scriptContent.innerText;
+
+            // Use the Clipboard API
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                // Change UI to show success
+                btnText.innerText = "Copied!";
+                copyBtn.classList.add('copied');
+
+                // Revert back after 2 seconds
+                setTimeout(() => {
+                    btnText.innerText = "Copy Script";
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        });
+    </script>
+
+</body>
+</html>
+
